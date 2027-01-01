@@ -3610,19 +3610,31 @@
     }
     function createGinsengPlant(scale=1) {
       const g = new THREE.Group();
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03*scale,0.048*scale,0.94*scale,7), sharedStemMat); stem.position.y = 0.47*scale; stem.castShadow = true; g.add(stem);
-      for (let i = 0; i < 6; i++) {
-        const a = (i/6)*Math.PI*2, leaf = new THREE.Mesh(new THREE.SphereGeometry(0.19*scale,8,6), sharedLeafMat);
-        leaf.scale.set(1.52,0.18,0.66); leaf.position.set(Math.cos(a)*0.25*scale,(0.34+(i%2)*0.24)*scale,Math.sin(a)*0.25*scale);
-        leaf.rotation.y = -a; leaf.rotation.z = -0.36; leaf.castShadow = true; g.add(leaf);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022*scale,0.055*scale,1.06*scale,8), sharedStemMat); stem.position.y = 0.53*scale; stem.castShadow = true; g.add(stem);
+      // Sculpted, tapered leaf surfaces replace the old ellipsoid placeholders while staying light on mobile GPUs.
+      function makeLeaf(length, width, color) {
+        const verts = [], indices = [], rows = 8;
+        for (let i=0;i<=rows;i++) { const t=i/rows, w=Math.pow(Math.sin(Math.PI*t),0.72)*width*(0.72+0.28*t), bend=Math.sin(t*Math.PI)*0.075;
+          verts.push(-w,bend,t*length, 0,bend+0.035*Math.sin(Math.PI*t),t*length, w,bend,t*length);
+        }
+        for(let i=0;i<rows;i++){const a=i*3,b=a+3;indices.push(a,b,a+1,a+1,b,b+1,a+1,b+1,a+2,a+2,b+1,b+2);}
+        const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3)); geo.setIndex(indices); geo.computeVertexNormals();
+        const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:0.82,side:THREE.DoubleSide})); mesh.castShadow=true; return mesh;
       }
-      const flower = new THREE.Group(); flower.position.y = 0.96*scale;
-      for (let p = 0; p < 5; p++) {
-        const a = (p/5)*Math.PI*2, petal = new THREE.Mesh(new THREE.SphereGeometry(0.12*scale,7,5), sharedPetalMat);
-        petal.scale.set(1.15,0.28,0.84); petal.position.set(Math.cos(a)*0.12*scale,0,Math.sin(a)*0.12*scale); petal.rotation.y = -a; flower.add(petal);
+      const leafColors=[0x397f3e,0x4b9849,0x5a9e50,0x36743b];
+      for(let i=0;i<7;i++){
+        const a=i/7*Math.PI*2, leaf=makeLeaf((0.42+(i%3)*0.07)*scale,(0.15+(i%2)*0.025)*scale,leafColors[i%leafColors.length]);
+        leaf.position.set(Math.cos(a)*0.035*scale,(0.26+(i%3)*0.17)*scale,Math.sin(a)*0.035*scale); leaf.rotation.y=-a; leaf.rotation.x=0.18*Math.cos(a); leaf.rotation.z=-0.52+0.1*(i%2); g.add(leaf);
+        const vein=new THREE.Mesh(new THREE.CylinderGeometry(0.006*scale,0.012*scale,(0.42+(i%3)*0.07)*scale,5),sharedStemMat); vein.position.copy(leaf.position); vein.position.y+=0.02*scale; vein.rotation.set(leaf.rotation.x,leaf.rotation.y,leaf.rotation.z); vein.position.x+=Math.cos(a)*0.13*scale; vein.position.z+=Math.sin(a)*0.13*scale; g.add(vein);
       }
-      const center = new THREE.Mesh(new THREE.SphereGeometry(0.062*scale,7,7), sharedFlowerCenterMat); center.position.y = 0.03*scale; flower.add(center); g.add(flower);
-      g.userData.phase = Math.random()*Math.PI*2; animatedGinsengPlants.push(g); return g;
+      const flower=new THREE.Group(); flower.position.set(0,1.08*scale,0);
+      for(let p=0;p<5;p++){
+        const a=p/5*Math.PI*2, petal=makeLeaf(0.26*scale,0.14*scale,p%2?0xf1a0a1:0xe87783);
+        petal.rotation.y=-a; petal.rotation.x=Math.PI/2; petal.position.set(Math.cos(a)*0.035*scale,0,Math.sin(a)*0.035*scale); flower.add(petal);
+      }
+      const center=new THREE.Mesh(new THREE.SphereGeometry(0.075*scale,8,7),sharedFlowerCenterMat); center.position.y=0.035*scale; flower.add(center);
+      const stamens=new THREE.Mesh(new THREE.CylinderGeometry(0.012*scale,0.02*scale,0.18*scale,6),sharedFlowerCenterMat); stamens.position.y=0.12*scale; flower.add(stamens); g.add(flower);
+      g.userData.phase=Math.random()*Math.PI*2; animatedGinsengPlants.push(g); return g;
     }
     function createGinsengRoot(scale=1) {
       const g = new THREE.Group();
