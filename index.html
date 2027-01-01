@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mô Hình Tuần Hoàn Khép Kín Của Cây Sâm Bố Chính — Eco Dashboard 3D</title>
+  <title>Sâm Bố Chính — Eco Dashboard 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -1282,6 +1282,39 @@
       html.mode-mobile .m-tab-play .m-play-disc { width: 46px; height: 46px; margin-top: -14px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .loader-emblem { animation: none; } }
+
+    /* Premium menu treatment — intentionally scoped to existing dashboard navigation. */
+    .dash-rail {
+      width: 252px; padding: 14px; gap: 12px; border-radius: 22px;
+      background: linear-gradient(145deg, rgba(249, 250, 241, .91), rgba(231, 241, 228, .78));
+      border-color: rgba(255,255,255,.72); box-shadow: 0 18px 44px rgba(19,56,34,.19), inset 0 1px rgba(255,255,255,.9);
+      transition: transform .32s cubic-bezier(.22,1,.36,1), opacity .24s ease, box-shadow .24s ease;
+    }
+    html[data-theme="dark"] .dash-rail { background: linear-gradient(145deg, rgba(17,38,29,.92), rgba(12,30,24,.86)); }
+    .dash-brand { padding: 2px 2px 12px; }
+    .dash-logo { width: 42px; height: 42px; border-radius: 14px; }
+    .dash-brand-title { font-size: 13px; letter-spacing: -.025em; }
+    .dash-brand-sub { font-size: 9px; letter-spacing: .11em; }
+    .dash-nav { gap: 5px; }
+    .dash-nav-btn { min-height: 43px; padding: 10px 12px; border-radius: 13px; font-size: 12.5px; }
+    .dash-nav-btn svg { width: 17px; height: 17px; }
+    .dash-nav-btn:hover { transform: translateX(2px); }
+    .dash-nav-btn.active { box-shadow: 0 7px 16px rgba(21,72,48,.2), inset 0 1px rgba(255,255,255,.26); }
+    .icon-btn:focus-visible, .dash-nav-btn:focus-visible, .m-tab:focus-visible { outline: 2px solid var(--gold-warm); outline-offset: 2px; }
+    .dash-restore-btn { box-shadow: var(--glass-shadow-sm); }
+    @media (min-width: 721px) {
+      .dash-rail { top: 22px; left: 22px; }
+      .dash-panel { top: 22px; left: calc(22px + var(--dash-w) + 38px); }
+    }
+    @media (max-width: 720px) {
+      .dash-rail { top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 10px; padding: 7px 9px; }
+      .dash-nav-btn { min-height: 40px; }
+      .m-tabbar { background: rgba(248,250,242,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+      html[data-theme="dark"] .m-tabbar { background: rgba(10,24,19,.92); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dash-rail, .dash-nav-btn, .m-tab { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1473,9 +1506,9 @@
               <img loading="lazy" alt="Gà thả vườn" src="https://commons.wikimedia.org/wiki/Special:FilePath/Free_Range_Chickens.jpg?width=480" onerror="this.parentElement.style.display='none'">
               <span>Gà Ri bản địa</span>
             </div>
-            <div class="photo-thumb" data-gallery-id="san_pham" title="Xem Sản phẩm sâm mật ong">
-              <img loading="lazy" alt="Sâm ngâm mật ong" src="https://commons.wikimedia.org/wiki/Special:FilePath/First_making_honey_ginseng_in_home.jpg?width=480" onerror="this.parentElement.style.display='none'">
-              <span>Sâm mật ong</span>
+            <div class="photo-thumb" data-gallery-id="san_pham" title="Xem gà hầm sâm và trứng">
+              <img loading="lazy" alt="Gà hầm sâm với trứng" src="https://commons.wikimedia.org/wiki/Special:FilePath/Korean_ginseng_chicken_soup.jpg?width=480" onerror="this.parentElement.style.display='none'">
+              <span>Gà hầm sâm &amp; trứng</span>
             </div>
             <div class="photo-thumb" data-gallery-id="u_nong" title="Xem Ủ nóng an toàn">
               <img loading="lazy" alt="Đống ủ nóng phân hữu cơ" src="https://commons.wikimedia.org/wiki/Special:FilePath/Compost_pile.JPG?width=480" onerror="this.parentElement.style.display='none'">
@@ -2971,12 +3004,12 @@
       },
       {
         id: 'san_pham', zone: 'A', zoneLabel: 'A. Trồng trọt & Bảo tồn – Sâm Bố Chính', zoneColor: '#1f6a3b',
-        name: 'Sản phẩm', meta: 'sâm tươi, sâm chế biến', spec: 'Đầu ra: Sâm tươi, sâm chế biến',
+        name: 'Sản phẩm', meta: 'gà hầm sâm, trứng', spec: 'Đầu ra: Gà hầm sâm, trứng',
         pos: [15.5, 0.25, -8.5], camPos: [15.5, 8.2, 2.0], camTarget: [15.5, 1.5, -8.5],
         role: 'Đầu ra thương mại chính thức mang lại giá trị kinh tế cho mô hình nông nghiệp tuần hoàn.',
         steps: [
           'Đóng gói sâm tươi bảo quản lạnh giữ trọn độ tươi và dược tính.',
-          'Chế biến sâu thành sản phẩm sấy lát, trà sâm, sâm ngâm mật ong.',
+          'Chế biến thành món gà hầm sâm bổ dưỡng, dùng kèm trứng và nhiều củ sâm.',
           'Ghi nhận nguồn gốc hữu cơ từ quy trình canh tác tuần hoàn khép kín.'
         ],
         svg: `<svg viewBox="0 0 180 96" width="170" height="90">
@@ -3202,7 +3235,7 @@
       trong_sam: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Abelmoschus_sagittifolius_01.JPG?width=640', caption: 'Cây & hoa Sâm Bố Chính (Abelmoschus sagittifolius)' },
       thu_hoach: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ginseng_root.jpg?width=640', caption: 'Củ sâm thu hoạch sau 12–14 tháng sinh trưởng' },
       phan_loai: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Insam_(ginseng).jpg?width=640', caption: 'Phân loại và sơ chế củ sâm trong 24 giờ' },
-      san_pham: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/First_making_honey_ginseng_in_home.jpg?width=640', caption: 'Sản phẩm sâm ngâm mật ong & chế biến' },
+      san_pham: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Korean_ginseng_chicken_soup.jpg?width=640', caption: 'Gà hầm sâm với trứng và nhiều củ sâm' },
       ba_nam: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/20210719_Pleurotus_ostreatus_001-016.jpg?width=640', caption: 'Giá thể nấm tú cầu / nấm sò sau thu hoạch' },
       phu_pham: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Organic-vegetable-cultivation.jpeg?width=640', caption: 'Phụ phẩm xanh sạch, đạt chuẩn tái chế' },
       chan_nuoi: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Free_Range_Chickens.jpg?width=640', caption: 'Chăn nuôi gà Ri bản địa thả vườn an toàn sinh học' },
